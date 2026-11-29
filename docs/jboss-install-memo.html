@@ -11,11 +11,119 @@
 </head>
 
 <body>
-  <div><p>JBoss EAP 8.x系のGUIインストーラーはあまりおススメではない。理由の一つとして、次のようなエラーがしばしば発生するから（クレデンシャルストアとSSL設定がわかりにくいというのも理由の一つ）</p></div>
+   <div><p>JBoss EAP 8.x系のGUIインストーラーはあまりおススメではない。理由の一つとして、次のようなエラーがしばしば発生するから</p></div>
 
-  <div><p><span><img src="/jboss8installmemo2026september/assets/GUI_jboss-eap-8.1.0-installer_jar_failed20260810.jpg" alt="JBOSS EAP GUIインストーラーの失敗例"/></span></div>
+   <div><p><span><img src="/jboss8installmemo2026september/assets/GUI_jboss-eap-8.1.0-installer_jar_failed20260810.jpg" alt="JBOSS EAP GUIインストーラーの失敗例" style="width: 277px; height: auto;" /></span></div>
 
- 
+   <div>
+      <p>アーカイブ・インストールという方法があるが、パッチが何も当たっていないモジュールであるため、Bug Fixが済んでいなかったり、パッチをどう当てていくのかがよくわからない。</p>
+      <p>JBoss EAPのメジャーバージョン8には、Installation Managerという形式のインストーラーがあり、CLI形式で上記のようなエラーが起きにくく、最新のパッチアップデート済みのモジュールを取得できる。下記で、そのInstallation Managerを使用する方法を説明する。</p>
+
+      <p>JBoss EAPのインストール・モジュールは「<a href="https://access.redhat.com/">Red Hat Customer Portal</a>」というサイトから入手する。</p>
+      <p>インストール作業の参考にするサイトはこちら</p>
+      
+      <ul>
+        <li><a href="https://docs.redhat.com/en/documentation/red_hat_jboss_enterprise_application_platform/8.1/html-single/red_hat_jboss_enterprise_application_platform_installation_methods/index#assembly_installing-jboss-eap-8-using-the-cli-installer-method_default">installing-jboss-eap-8-using-the-cli-installer-method_default</a></li>
+        <li><a href="https://rheb.hatenablog.com/entry/2025/10/14/170429">JBoss EAP 8.1 で新しくサポートされた起動可能なJAR(Bootable jar)とGalleonによるサーバーの軽量化を試す | 赤帽エンジニアブログ 2025-10-14</a></li>
+        <li><a href="https://rheb.hatenablog.com/entry/otel-xp6">JBoss EAP XP 6.0 ではじめる OpenTelemetry (OTEL) 入門 | 赤帽エンジニアブログ 2025-12-12</a></li>
+      </ui>
+
+   </div>
+
+   <div><p><span><img src="/jboss8installmemo2026september/assets/download-site_for_jboss-enterprise-application-platform.jpg" alt="JBOSS EAPインストール・モジュールをダウンロードできるサイト" style="width: 277px; height: auto;" /></span></div>
+
+   <div>
+      <p>
+        事前準備）インストールフォルダ作成
+      </p>
+      <p>
+        C:\opt配下にjbossフォルダを作成
+      </p>
+   </div>
+   <div><p><span><img src="/jboss8installmemo2026september/assets/opt_jboss.jpg" alt="Cドライブ直下に\opt\jbossフォルダを作成" style="width: 277px; height: auto;" /></span></div>
+
+   <div>
+      <p>
+        C:\opt\jboss直下に「eap810」フォルダを作成。（フォルダ用途として、C:\opt\jboss\eap810は、JBoss EAP 8.1のホームフォルダ）
+      </p>
+    </div>
+
+   <div><p><span><img src="/jboss8installmemo2026september/assets/opt_jboss_eap810.jpg" alt="C:\opt\jbossフォルダにeap810を作成" style="width: 277px; height: auto;" /></span></div>
+
+   <div>
+    <p>
+      Installation Managerの実行
+    </p>
+    <p>
+      ダウンロードした「jboss-eap-8.1.0-installation-manager.zip」を7zipやWinZipなどで解凍し、任意のフォルダ配下に配置する。
+    </p>
+    <p>
+      （※インストール時のダウンロードで問題を起こさないようにするため、この時点でVPNは切断しておく方がよい）
+    </p>
+    <p>
+      コマンドプロンプトを起動し、--profileにeap-8.1を指定し、--dirに上記で用意したJBoss EAP 8.1のホームフォルダのパスを指定し、
+      「jboss-eap-installation-manager.bat install」を実行する。※ターミナルやPowerShellコンソールの場合は、jboss-eap-installation-manager.ps1
+    </p>
+
+    <pre><code>
+      chcp 65001
+      cd C:\opt\jboss-eap-installation-manager-8.1\bin
+      jboss-eap-installation-manager.bat install --profile eap-8.1 --dir C:/opt/jboss/eap810
+    </code></pre>
+    <p>※ chcp 65001は「JEP 400 UTF-8 by Default」を配慮したコマンド。DOSプロンプトやターミナルの文字コードが932(Shift_JIS)の場合はコンソールの文字化けを解消するため、65001(UTF-8)に切り替える。</p>
+    <p>※jboss-eap-installation-managerスクリプトの--profileオプションに指定できるプロファイルの選択肢は、https://mvnrepository.com/artifact/org.jboss.eap.channels にて確認できる。</p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/org_jboss_eap_channels.jpg" alt="installation managerのprofile" style="width: 277px; height: auto;" /></span></div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/type_installation-manager.jpg" alt="installation managerスクリプトをコンソールにタイプ" style="width: 277px; height: auto;" /></span></div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_start1.jpg" alt="installation managerスクリプト開始" style="width: 277px; height: auto;" /></span></div>
+
+
+  <div>
+    <p>
+      「契約に同意します」のプロンプトに対して、yを指定し、ENTERを押下。
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_start2.jpg" alt="契約に同意する" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      feature-packsが解決され、パッケージのインストールが開始される。
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_progress1.jpg" alt="feature-packsが解決されました。パッケージをインストールしています" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      約12分ほど経過後に、パッケージがインストールされ、アーティファクトをダウンロードし始める。
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_progress2.jpg" alt="パッケージがインストールされました。アーティファクトをダウンロードしています" style="width: 277px; height: auto;" /></span></div>
+  <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_progress3.jpg" alt="アーティファクトがダウンロードされました。JBossモジュールをインストールしています" style="width: 277px; height: auto;" /></span></div>
+  <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_progress4.jpg" alt="JBossモジュールがインストールされました。設定を生成しています" style="width: 277px; height: auto;" /></span></div>
+  <div>
+    <p>
+      次に約5分ほど経過後に、「設定が生成されました」と表示され、JBossの例のインストールを開始する。（※「例」はもしかして「instance」の和訳だろうか・・・）
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_progress5.jpg" alt="JBossの例をインストールしています" style="width: 277px; height: auto;" /></span></div>
+  <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_progress6.jpg" alt="JBossの例をインストールしています 変更を適用しています" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      約20分ほど経過後に、JBossの例がインストールされました。JBOSS_HOMEフォルダにサーバーを作成しました。と表示され、インストールが完了する。
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_progress7.jpg" alt="JBossの例がインストールされました。サーバーを作成しました 操作は完了しました。" style="width: 277px; height: auto;" /></span></div>
+
+
  <br />
 </body>
 
