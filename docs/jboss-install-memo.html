@@ -24,6 +24,7 @@
       
       <ul>
         <li><a href="https://docs.redhat.com/en/documentation/red_hat_jboss_enterprise_application_platform/8.1/html-single/red_hat_jboss_enterprise_application_platform_installation_methods/index#assembly_installing-jboss-eap-8-using-the-cli-installer-method_default">installing-jboss-eap-8-using-the-cli-installer-method_default</a></li>
+        <li><a href="https://docs.redhat.com/ja/documentation/red_hat_jboss_enterprise_application_platform/8.1/html-single/red_hat_jboss_enterprise_application_platform_installation_methods/index" >Red Hat JBoss Enterprise Application Platform 8.1 - Red Hat JBoss Enterprise Application Platform のインストールおよびアンインストールに関する詳細な手順</a> </li>
         <li><a href="https://rheb.hatenablog.com/entry/2025/10/14/170429">JBoss EAP 8.1 で新しくサポートされた起動可能なJAR(Bootable jar)とGalleonによるサーバーの軽量化を試す | 赤帽エンジニアブログ 2025-10-14</a></li>
         <li><a href="https://rheb.hatenablog.com/entry/otel-xp6">JBoss EAP XP 6.0 ではじめる OpenTelemetry (OTEL) 入門 | 赤帽エンジニアブログ 2025-12-12</a></li>
       </ui>
@@ -52,7 +53,7 @@
 
    <div>
     <p>
-      Installation Managerの実行
+      【１】Installation Managerの実行
     </p>
     <p>
       ダウンロードした「jboss-eap-8.1.0-installation-manager.zip」を7zipやWinZipなどで解凍し、任意のフォルダ配下に配置する。
@@ -122,6 +123,446 @@
   </div>
 
   <div><p><span><img src="/jboss8installmemo2026september/assets/installation-manager_progress7.jpg" alt="JBossの例がインストールされました。サーバーを作成しました 操作は完了しました。" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      【２】OS環境変数の設定
+    </p>
+    <p>
+      jboss-eap-installation-managerの--dirオプションに指定したパスをJBOSS_HOMEに設定する。
+    </p>
+    <p>
+      JBOSS_HOME/binをPATH変数に追加する。
+    </p>
+  </div>
+
+  <div>
+    <p>
+      【３】JBOSS管理ユーザの追加・設定
+    </p>
+
+    <p>管理ユーザ追加の参考にするサイトはこちら</p>
+      
+    <ul>
+      <li><a href="https://docs.redhat.com/ja/documentation/red_hat_jboss_enterprise_application_platform/8.1/html-single/configuration_guide/index#assembly-management-users_default">管理ユーザー | Red Hat JBoss Enterprise Application Platform 8.1 設定ガイド</a></li>
+    </ui>
+  </div>
+
+  <div>
+    <p>
+      コマンドプロンプトを新規に起動し、「%JBOSS_HOME%\bin」に移動する。JBOSS_HOMEの直下のbinフォルダに移動していることを確認する。
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/createjbossadmin01.jpg" alt="JBOSS_HOME binに移動" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      当文書で作成するJBOSS管理ユーザの管理ユーザ名とパスワードをひとまず決める。（※GUIインストーラーなどが提示するデフォルトの管理ユーザ名はadminである。当文書では勉強がてらに、別の管理ユーザ名にする）
+    </p>
+
+    <p>
+      管理ユーザ名：jboss
+    </p>
+
+    <p>
+      管理パスワード：#Passw0rd
+    </p>
+
+  </div>
+
+  <div>
+    <p>
+      .\add-user.batを実行する。
+    </p>
+    <p>
+      What type of user do you wish to add? (どのようなユーザータイプを追加しますか?)
+    </p>
+    <p>
+      に対し、a） Management User 管理ユーザー (mgmt-users.properties)を選択する。
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/createjbossadmin02.jpg" alt="add-user script" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      UserNameに、jbossを入力
+    </p>
+    <p>
+      Passwordに、#Passw0rdを入力
+    </p>
+    <p>
+      What groups do you want this user to belong to? (Please enter a comma separated list, or leave blank for none)[  ]は、何も入力せずにENTER
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/createjbossadmin03.jpg" alt="type adminName password" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      About to add user 'jboss' for realm 'ManagementRealm'
+    </p>
+    <p>
+      Is this correct yes/no?
+    </p>
+    <p>
+      というプロンプトに対して、yesを入力しENTER
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/createjbossadmin04.jpg" alt="ENTER yes" style="width: 277px; height: auto;" /></span></div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/createjbossadmin05.jpg" alt="admin user was added" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      mgmt-users.propertiesとmgmt-groups.propertiesに追加された旨のログを確認し、ENTERを押して終了。
+    </p>
+    <p>
+      jboss-cliの疎通確認を行う。
+    </p>
+    <p>
+      JBOSS_HOMEに移動し、standalone-full.xmlでスタンドアローンサーバーを起動する。
+    </p>
+
+    <pre><code>
+      cd %JBOSS_HOME%
+      chcp 65001
+      .\bin\standalone.bat -c standalone-full.xml
+    </code></pre>
+
+    <p>
+      次のような文言が表示されることを確認
+    </p>
+    <p>
+      WFLYSRV0025: JBoss EAP 8.1 Update 7.1 (WildFly Core 27.1.12.Final-redhat-00001) は 90193 ミリ秒で開始しました
+    </p>
+    <p>
+      - サービス 582 個のうち 367 個を開始しました (340 のサービスはレイジー、パッシブ、またはオンデマンドです)
+    </p>
+    <p>
+      - 使用中のサーバー設定ファイル: standalone-full.xml
+    </p>
+    <p>
+      加えて、WFLYSRV0051のメッセージで表示される管理コンソールのリスニングアドレスを確認する。
+    </p>
+
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/createjbossadmin06.jpg" alt="admin user was added" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      Chome(ブラウザ)でhttp://127.0.0.1:9990に接続
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/createjbossadmin07.jpg" alt="admin user was added" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      次に別のDOSプロンプトを起動し、JBOSS_HOMEに移動し、jboss-cli.batでJBOSS EAPに接続する。
+    </p>
+    <p>
+      「--controller=」には、上記で確認した管理コンソールのホストアドレスとポート番号を指定する。
+    </p>
+    <p>
+      
+    </p>
+
+    <pre><code>
+      cd %JBOSS_HOME%
+      chcp 65001
+      .\bin\jboss-cli.bat --connect --controller=localhost:9990
+    </pre></code>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/createjbossadmin08.jpg" alt="admin user was added" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      上記のように接続できることを確認。
+    </p>
+    <p>
+      exitでjboss-cliからログアウトし、Ctrl + CでJBoss EAPスタンドアローンサーバーを停止する。
+    </p>
+  </div>
+
+  <div>
+    <p>
+      【４】SSL設定
+    </p>
+
+    <p>（１）JBOSS_SERVER_CONFIG配下でキー配置フォルダを作成</p>
+    <p>JBOSS_SERVER_CONFIG（上記のインストール手順の通り、具体的には、「C:\opt\jboss\eap810\standalone\configuration」）配下に、次の２つのフォルダを作成する。</p>
+
+      <ul>
+        <li>sslkeystores</li>
+        <li>credstores </li>
+      </ui>
+
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/two-stores-folders.jpg" alt="two stores folders were added" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      （２）JBOSS_SERVER_CONFIG配下でキー配置フォルダを作成し、自己署名証明書を作成
+    </p>
+
+    <p>ローカルの開発環境では、ひとまず、自己署名証明書でSSLの設定を行う（必要があれば、しかるべき所から証明書を入手しましょう）。Java SE内のkeytoolを使用し、デモ用SSL自己署名証明書を作成する。</p>
+    <p>実行するkeytoolコマンドは次の通り</p>
+
+    <pre><code>
+      keytool.exe -genkey -keystore "C:\opt\jboss\eap810\standalone\configuration\sslkeystores\server.keystore" -keyalg RSA -alias jboss -validity 3650
+    </code></pre>
+
+    <p>自己署名証明書の指定項目は次の通り</p>
+
+    <p>ストアパスワード：jboss#810</p>
+    <p>発行者識別名</p>
+    <p>CN（姓名）：LillaMy</p>
+    <p>OU（組織単位名）：Moominhuset</p>
+    <p>O（組織名）：Moomindalen</p>
+    <p>L（都市名）：Helsinki</p>
+    <p>ST（都道府県名）：Uusimaa</p>
+    <p>CN（国コード）：FI</p>
+
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/genkey.jpg" alt="keytool -genkey" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      （３）クレデンシャル・ストアの用意
+    </p>
+
+    <p>JBoss EAPのスタンドアロンサーバーを起動し、jboss-cliで管理コンソールに接続する。</p>
+    <p>jboss-cliにて、クレデンシャル・ストア「local-credential-store」を作成し、SSLで使用する自己署名証明書のストアパスワードを設定する。</p>
+    <p>※ファイルパスのセパレータは、Windowsランタイムであっても\(バックスラッシュ)を使用せずに、/(スラッシュ)を使用する事。理由はjboss-cliが\をセパレータとして使用できないため。</p>
+
+    <pre><code>
+      /subsystem=elytron/credential-store=local-credential-store:add(\
+        path="credstores/credential.store",\
+        relative-to=jboss.server.config.dir,\
+        credential-reference={clear-text=CRESTOR#Passw0rd},\
+      create=true)
+    </code></pre>
+
+    <p>ssl-management-keystore-passwordエイリアスにmanagement-ssl-context用のキーストアパスワードを登録</p>
+
+    <pre><code>
+      /subsystem=elytron/credential-store=local-credential-store:add-alias(alias=ssl-management-keystore-password, secret-value=jboss#810)
+    </code></pre>
+
+    <p>ssl-application-keystore-passwordエイリアスにapplication-ssl-context用のキーストアパスワードを登録</p>
+
+    <pre><code>
+      /subsystem=elytron/credential-store=local-credential-store:add-alias(alias=ssl-application-keystore-password, secret-value=jboss#810)
+    </code></pre>
+
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/add-credential-store.jpg" alt="check credential store" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      elytron-toolを使用し、追加したエイリアスがクレデンシャルストアに登録されていることを確認する。
+    </p>
+
+    <p>①</p>
+
+    <pre><code>
+      elytron-tool.bat credential-store --location %JBOSS_HOME%\standalone\configuration\credstores\credential.store --password CRESTOR#Passw0rd --aliases
+    </code></pre>
+
+    <p>②</p>
+
+    <pre><code>
+      elytron-tool.bat credential-store --location %JBOSS_HOME%\standalone\configuration\credstores\credential.store --password CRESTOR#Passw0rd  --exists ssl-management-keystore-password
+    </code></pre>
+
+    <p>③</p>
+
+    <pre><code>
+      elytron-tool.bat credential-store --location %JBOSS_HOME%\standalone\configuration\credstores\credential.store --password CRESTOR#Passw0rd --exists ssl-application-keystore-password
+    </code></pre>
+
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/check-credential-store.jpg" alt="add credential store" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      （４）サーバー用のキーストアをJBoss EAPに設定する
+    </p>
+
+    <p>
+      jboss-cliで次のコマンドを実行し、default-serverのssl-contextに自己署名証明書を設定する。
+    </p>
+
+    <p>
+      # Configure Server Keystore for managemnet-server
+    </p>
+
+    <pre><code>
+      /subsystem=elytron/key-store=management-keystore:add(\
+        path="sslkeystores/server.keystore",\
+        relative-to=jboss.server.config.dir,\
+        credential-reference={\
+          store="local-credential-store",\
+          alias="ssl-management-keystore-password"\
+        }\
+      )
+    </code></pre>
+
+    <p># Configure Server Keystore for application</p>
+
+    <pre><code>
+      /subsystem=elytron/key-store=application-keystore:add(\
+        path="sslkeystores/server.keystore",\
+        relative-to=jboss.server.config.dir,\
+        credential-reference={\
+          store="local-credential-store",\
+          alias="ssl-application-keystore-password"\
+        }\
+      )
+    </code></pre>
+
+    <p># Configure Server KeyManager for managemnet-server</p>
+
+    <pre><code>
+      /subsystem=elytron/key-manager=management-keymanager:add(\
+        key-store=management-keystore,\
+        credential-reference={\
+          store="local-credential-store",\
+          alias="ssl-management-keystore-password"\
+        }\
+      )
+    </code></pre>
+
+    <p># Configure Server KeyManager for application</p>
+
+    <pre><code>
+      /subsystem=elytron/key-manager=application-keymanager:add(\
+        key-store=application-keystore,\
+        credential-reference={\
+          store="local-credential-store",\
+          alias="ssl-application-keystore-password"\
+        }\
+      )
+    </code></pre>
+
+    <p># Server keystore Protocols </p>
+    <pre><code>
+      /subsystem=elytron/server-ssl-context=management-ssl-context:add(key-manager=management-keymanager)
+
+      /subsystem=elytron/server-ssl-context=application-ssl-context:add(key-manager=application-keymanager)
+    </code></pre>
+
+    <p># Store SSL Context information in undertow</p>
+    <pre><code>
+      /subsystem=undertow/server=default-server/https-listener=https:write-attribute(name=ssl-context,value=application-ssl-context)
+    </code></pre>
+
+    <p># /server/management-interfaces/http-interface/socket-bindingの属性定義 http="management-http"をundefine（除去）する。</p>
+    <pre><code>
+      /core-service=management/management-interface=http-interface:undefine-attribute(name=socket-binding)
+    </code></pre>
+
+    <p># /server/management-interfaces/http-interface/@ssl-context属性にmanagement-ssl-contextを設定する。</p>
+    <pre><code>
+      /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=management-ssl-context)
+    </code></pre>
+
+    <p># /server/management-interfaces/http-interface/socket-bindingにhttps="management-https"の属性を定義する。</p>
+    <pre><code>
+      /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)
+    </code></pre>
+
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/check-http-interface.jpg" alt="http-interface:write-attribute" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>process-status:reload-requiredと表示されているため、少なくともリロードが必要な状態であることを認識する。</p>
+    <p>念のため、standalone-full.xmlの差分を確認する。</p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/checkdiff-standalone_xml01.jpg" alt="check diff standalone.xml 01" style="width: 277px; height: auto;" /></span></div>
+  <div><p><span><img src="/jboss8installmemo2026september/assets/checkdiff-standalone_xml02.jpg" alt="check diff standalone.xml 02" style="width: 277px; height: auto;" /></span></div>
+  <div><p><span><img src="/jboss8installmemo2026september/assets/checkdiff-standalone_xml03.jpg" alt="check diff standalone.xml 03" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>続いて、jboss-cliとJBoss EAP スタンドアロンサーバーを停止し、テキストエディタ等で、jboss-cli.xmlを編集する。</p>
+    <p>■＜JBOSS_HOME＞\bin直下のjboss-cli.xmlを編集する。</p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/edit_jboss-cli_xml.jpg" alt="edit jboss-cli.xml" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>この状態でスタンドアロンサーバーを再起動する。</p>
+    <p>標準出力に、次のログが出力され、SSL接続のポートで構えていることを確認。</p>
+    <p>WFLYSRV0061: https://127.0.0.1:9993/management 上でリッスンする HTTP 管理インターフェイス</p>
+    <p>WFLYSRV0052: 管理コンソールは https://127.0.0.1:9993 をリッスンしています。</p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/reboot-standalone.jpg" alt="reboot standalone server" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>jboss-cliを起動する。※--controllerのポート番号は9993になることに注意。</p>
+    <pre><code>
+      jboss-cli.bat --connect --controller=localhost:9993
+    </code></pre>
+    <p></p>
+    <p>自己署名証明書を受け入れるため、Pを入力しENTERを押下</p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/ENTER_P.jpg" alt="ENTER P" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>接続できることを確認</p>
+    <p>※「WFLYPRT0053: remote+https://localhost:9993 に接続できませんでした。接続は失敗しました。: 確立された接続がホスト コンピューターのソウトウェアによって中止されました。」というエラーが表示されてしまう場合は、再度、「jboss-cli.bat --connect --controller=localhost:9993」を打ち直してjboss-cliに入れるかを確認する。</p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/jboss-cli_OK1.jpg" alt="jboss-cli logined" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <pre><code>
+      :whoami
+    </code></pre>
+    <p></p>
+    <pre><code>
+      :read-attribute(name=product-version)
+    </code></pre>
+    <p></p>
+
+    <pre><code>
+      /core-service=management/management-interface=http-interface:read-attribute(name=secure-socket-binding)
+    </code></pre>
+    <p></p>
+
+    <pre><code>
+      :read-resource
+    </code></pre>
+    <p></p>
+
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/jboss-cli_OK2.jpg" alt="jboss-cli dry run" style="width: 277px; height: auto;" /></span></div>
+
+  <div>
+    <p>
+      Chrome(Webブラウザ)を起動し、https://127.0.0.1:9993/ に接続
+    </p>
+    <p>
+      Basic認証のダイアログに管理コンソールのアカウントとパスワードを入力してログインできることを確認
+    </p>
+  </div>
+
+  <div><p><span><img src="/jboss8installmemo2026september/assets/9993browser.jpg" alt="SSL login check" style="width: 277px; height: auto;" /></span></div>
+
 
 
  <br />
